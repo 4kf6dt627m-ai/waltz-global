@@ -369,7 +369,16 @@ document.getElementById("postForm").addEventListener("submit", async e => {
     if (authError) throw authError;
 
     const seller = authData.user;
+const { data: sessionData } = await db.auth.getSession();
+const token = sessionData.session?.access_token;
+const encoded = token ? token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/") : "";
+const claims = encoded ? JSON.parse(atob(encoded)) : null;
 
+alert(
+  "USER ID: " + (seller?.id || "MISSING") +
+  "\nJWT ROLE: " + (claims?.role || "MISSING") +
+  "\nJWT USER ID: " + (claims?.sub || "MISSING")
+);
     if (!seller) {
       throw new Error("Please sign in again before publishing.");
     }
