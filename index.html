@@ -369,6 +369,14 @@ document.getElementById("postForm").addEventListener("submit", async e => {
     if (authError) throw authError;
 
     const seller = authData.user;
+    const { data: authCheck, error: checkError } =
+  await db.rpc("waltz_auth_check");
+
+alert(
+  "DATABASE USER: " + (authCheck?.user_id || "NULL") +
+  "\nDATABASE ROLE: " + (authCheck?.role || "NULL") +
+  "\nERROR: " + (checkError?.message || "None")
+);
 const { data: sessionData } = await db.auth.getSession();
 const token = sessionData.session?.access_token;
 const encoded = token ? token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/") : "";
